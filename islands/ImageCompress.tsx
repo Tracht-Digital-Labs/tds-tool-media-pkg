@@ -541,6 +541,10 @@ export default function ImageCompress({ lang = "de" }: Props) {
             <button type="button" className="btn btn-primary" onClick={compressAll} disabled={busy}>
               {busy ? t.compressing : t.compress}
             </button>
+            {/* The button text changes while it is disabled, which a screen reader does not announce; this line does (WCAG 4.1.3). */}
+            <p className="sr-only" role="status">
+              {busy ? t.compressing : ""}
+            </p>
             {done.length > 1 && (
               <button type="button" className="btn btn-ghost" onClick={downloadZip} disabled={busy}>
                 {t.downloadZip(done.length)}
