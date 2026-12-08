@@ -487,7 +487,7 @@ export default function ImageCompress({ lang = "de" }: Props) {
                 />
               </label>
               {lossless && (
-                <p id={`${hintId}-q`} className="mt-1 text-xs opacity-60">
+                <p id={`${hintId}-q`} className="mt-1 text-xs opacity-70">
                   {t.qualityLossless}
                 </p>
               )}
@@ -507,7 +507,7 @@ export default function ImageCompress({ lang = "de" }: Props) {
                   className={field}
                 />
               </label>
-              <p id={`${hintId}-t`} className="mt-1 text-xs opacity-60">
+              <p id={`${hintId}-t`} className="mt-1 text-xs opacity-70">
                 {t.targetHint}
               </p>
             </div>
@@ -594,14 +594,14 @@ export default function ImageCompress({ lang = "de" }: Props) {
                         {formatSize(item.file.size, lang)} → <strong>{formatSize(r.blob.size, lang)}</strong>
                         {pct > 0 && <span className="text-[color:var(--color-success)]">{t.smaller(pct)}</span>}
                         {pct < 0 && <span className="text-[color:var(--color-warning-ink)]">{t.larger(-pct)}</span>}
-                        <span className="opacity-60">
+                        <span className="opacity-70">
                           {" "}
                           · {r.width}×{r.height}px
                         </span>
                       </p>
                     ) : (
                       !item.error && (
-                        <p className="opacity-60">
+                        <p className="opacity-70">
                           {formatSize(item.file.size, lang)}
                           {item.img && ` · ${item.img.width}×${item.img.height}px · ${t.waiting}`}
                         </p>
@@ -667,7 +667,7 @@ export default function ImageCompress({ lang = "de" }: Props) {
         </ul>
       )}
 
-      <p className="text-xs opacity-60">{t.note}</p>
+      <p className="text-xs opacity-70">{t.note}</p>
     </div>
   );
 }

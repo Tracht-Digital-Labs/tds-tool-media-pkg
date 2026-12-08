@@ -221,7 +221,7 @@ export default function PdfTools({ lang = "de" }: Props) {
           multiple
           onFiles={setMergeFiles}
         >
-          {mergeFiles.length > 0 && <span className="block text-xs opacity-60">{t.filesChosen(mergeFiles.length)}</span>}
+          {mergeFiles.length > 0 && <span className="block text-xs opacity-70">{t.filesChosen(mergeFiles.length)}</span>}
         </FileDropZone>
       ) : (
         <FileDropZone
@@ -263,7 +263,7 @@ export default function PdfTools({ lang = "de" }: Props) {
       <Alert>{error}</Alert>
       <Alert tone="success">{status}</Alert>
 
-      <p className="text-xs opacity-60">{t.note}</p>
+      <p className="text-xs opacity-70">{t.note}</p>
     </div>
   );
 }
