@@ -26,8 +26,8 @@ describe("pack envelope", () => {
     expect(pack.name).toBe("Medien");
   });
 
-  it("ships both documented tools", () => {
-    expect(pack.tools.map((t) => t.id).sort()).toEqual(["image-compress", "pdf-tools"]);
+  it("ships the documented tools", () => {
+    expect(pack.tools.map((t) => t.id).sort()).toEqual(["image-check", "image-compress", "pdf-tools"]);
   });
 });
 
@@ -49,6 +49,7 @@ describe("tool ids and slugs", () => {
   it("keeps the German public slugs stable", () => {
     const bySlug = Object.fromEntries(pack.tools.map((t) => [t.id, t.slug]));
     expect(bySlug["image-compress"]).toBe("bild-komprimieren");
+    expect(bySlug["image-check"]).toBe("bild-auf-bearbeitung-pruefen");
     expect(bySlug["pdf-tools"]).toBe("pdf-werkzeuge");
   });
 });

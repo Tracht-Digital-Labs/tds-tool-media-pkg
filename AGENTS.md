@@ -1,9 +1,9 @@
 # AGENTS.md — tds-tool-media-pkg
 
-Tool pack for the public tools platform: image compressor (free) and PDF toolkit
-(premium: merge, split, rotate). It builds against
+Tool pack for the public tools platform: image compressor and image check
+(both free) and PDF toolkit (premium: merge, split, rotate). It builds against
 `@tracht-digital-labs/tds-tools-contract` and is composed into `tds-tools-frontend`
-at build time. Both tools run fully in the browser.
+at build time. All tools run fully in the browser.
 
 The platform rules (unique ids, package-subpath components, contract stability)
 live in `tds-tools-contract-pkg/AGENTS.md`. Read that first.
@@ -25,6 +25,8 @@ npm run lint:primitives         # fails on a control without a shared class
 - Ship no CSS. Every control carries a shared `tds-shared` class.
 - `component` in the manifest is a package subpath resolved via `exports`, never a relative path.
 - Tool `id` and `slug` stay unique across all composed packs.
+- The image check repeats what a file states. It never calls a picture genuine or unedited, and
+  never infers AI or editing from pixels (see architecture.md).
 - This pack only **marks** `pdf-tools` as premium. The paywall lives in the site and in `tds-ext-tools-pkg`.
 - Stay inside the `0.2.x` line. The site pins `^0.2.0`, so a minor bump needs a coordinated repin.
 - The real gate for `islands/` and `tools/` is the `tds-tools-frontend` build, not `type-check` here.
