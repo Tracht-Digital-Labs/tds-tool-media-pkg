@@ -98,6 +98,13 @@ function promptOwner(keyword: string, text: string): string | null {
   return null;
 }
 
+/** Whether a program name stands for AI or editing. Signers write "Adobe_Photoshop/25.1". */
+function programKind(name: string): "aiProgram" | "editor" | null {
+  const words = name.replace(/_/g, " ");
+  if (AI_PROGRAMS.test(words)) return "aiProgram";
+  return EDITORS.test(words) ? "editor" : null;
+}
+
 export function findTraces(raw: RawMetadata): Finding[] {
   const found = new Map<string, Finding>();
   /** The same statement from two places is one finding with two sources. */
@@ -108,9 +115,7 @@ export function findTraces(raw: RawMetadata): Finding[] {
     else if (!known.sources.includes(source)) known.sources.push(source);
   };
   const addProgram = (name: string | undefined, source: Source) => {
-    if (!name) return;
-    if (AI_PROGRAMS.test(name)) add("aiProgram", source, name);
-    else add(EDITORS.test(name) ? "editor" : "software", source, name);
+    if (name) add(programKind(name) ?? "software", source, name);
   };
 
   if (raw.c2pa) {
@@ -124,6 +129,12 @@ export function findTraces(raw: RawMetadata): Finding[] {
     }
     const steps = actions.map((step) => step.action.replace(/^c2pa\./, "")).filter(isEditAction);
     if (steps.length > 0) add("editSteps", "c2pa", ...new Set(steps));
+    // Names the source types above have not covered; unknown ones may be cameras.
+    const aiKnown = [...found.values()].some((finding) => finding.id.startsWith("ai"));
+    for (const name of new Set([...generators, ...actions.flatMap((step) => step.agent ?? [])])) {
+      const kind = programKind(name);
+      if (kind === "editor" || (kind === "aiProgram" && !aiKnown)) add(kind, "c2pa", name);
+    }
     add("credentials", "c2pa", ...generators);
   }
 

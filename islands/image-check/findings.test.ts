@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readContainer, type Bytes } from "./containers";
 import { amplifyDifference } from "./errorLevels";
 import { findTraces, verdictOf } from "./findings";
-import { SOURCE_TYPE, app14, c2pa, exif, jpeg, join, png, pngChunk, webp, xmp } from "./testFiles";
+import { SOURCE_TYPE, app14, c2pa, c2paBy, exif, jpeg, join, png, pngChunk, webp, xmp } from "./testFiles";
 
 const SOFTWARE = 0x0131;
 const MODIFIED = 0x0132;
@@ -81,6 +81,16 @@ describe("AI statements", () => {
     expect((await check(jpeg({ c2pa: c2pa([{ ...created, action: "c2pa.placed" }]) }))).ids).toContain("aiPartly");
   });
 
+  it("knows an AI program by name when the source type is missing", async () => {
+    const { ids, verdict } = await check(jpeg({ c2pa: c2pa([{ action: "c2pa.created", softwareAgent: "DALL·E" }]) }));
+    expect(ids).toEqual(["aiProgram", "credentials"]);
+    expect(verdict).toBe("ai");
+  });
+
+  it("does not repeat a generator the source type already named", async () => {
+    expect((await check(jpeg({ c2pa: c2paBy("OpenAI Media Service API", [{ ...created, softwareAgent: "ChatGPT" }]) }))).ids).toEqual(["aiGenerated", "credentials"]);
+  });
+
   it("recognises generator settings by content, not by the keyword alone", async () => {
     const text = (keyword: string, body: string) => png(pngChunk("tEXt", join(keyword, [0], body)));
     expect((await check(text("parameters", "a cat\nSteps: 20, Sampler: Euler a, Seed: 1"))).findings[0]).toMatchObject({ id: "aiPrompt", values: ["Stable Diffusion"] });
@@ -115,6 +125,12 @@ describe("editing statements", () => {
     );
     expect(findings).toEqual([{ id: "editor", level: "statement", sources: ["xmp", "exif"], values: ["Adobe Photoshop 27.0"] }]);
     expect(verdict).toBe("edited");
+  });
+
+  it("knows an editor that only signed the credentials, but not a camera", async () => {
+    const opened = [{ action: "c2pa.opened" }];
+    expect(await check(jpeg({ c2pa: c2paBy("Adobe_Photoshop/25.1", opened) }))).toMatchObject({ ids: ["editor", "credentials"], verdict: "edited" });
+    expect(await check(jpeg({ c2pa: c2paBy("Leica M11-P", opened) }))).toMatchObject({ ids: ["credentials"], verdict: "nothing" });
   });
 
   it("reads the history written as attributes or as elements", async () => {

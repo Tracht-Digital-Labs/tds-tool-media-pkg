@@ -111,7 +111,9 @@ export interface TestAction {
 }
 
 /** A manifest store; the last list of actions belongs to the picture itself. */
-export const c2pa = (...manifests: TestAction[][]): Bytes =>
+export const c2pa = (...manifests: TestAction[][]): Bytes => c2paBy("Test Signer", ...manifests);
+
+export const c2paBy = (generator: string, ...manifests: TestAction[][]): Bytes =>
   join(
     superbox(
       "c2pa",
@@ -119,7 +121,7 @@ export const c2pa = (...manifests: TestAction[][]): Bytes =>
         superbox(
           `urn:c2pa:${i}`,
           superbox("c2pa.assertions", superbox("c2pa.actions.v2", box("cbor", cbor({ actions: actions as unknown as Value })))),
-          superbox("c2pa.claim.v2", box("cbor", cbor({ claim_generator_info: { name: "Test Signer" } }))),
+          superbox("c2pa.claim.v2", box("cbor", cbor({ claim_generator_info: { name: generator } }))),
         ),
       ),
     ),

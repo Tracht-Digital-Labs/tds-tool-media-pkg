@@ -13,8 +13,8 @@ interface Checked {
   isJpeg: boolean;
 }
 
-/** Everything a phone may offer; what cannot be read gets an explanation instead of silence. */
-const ACCEPT = "image/*,.heic,.heif";
+/** No HEIC here: iPhones hand over a JPEG when only these are asked for. A dropped HEIC gets an explanation. */
+const ACCEPT = "image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp";
 
 function Findings({ findings, t }: { findings: Finding[]; t: CheckStrings }) {
   return (

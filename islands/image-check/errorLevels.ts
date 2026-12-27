@@ -28,8 +28,8 @@ function canvasOf(width: number, height: number) {
 const encode = (canvas: HTMLCanvasElement, type: string, quality?: number) =>
   new Promise<Blob>((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("no image"))), type, quality));
 
-/** Turned upright like the preview, but without colour conversion, which would hide the signal. */
-const decode = (blob: Blob) => createImageBitmap(blob, { imageOrientation: "from-image", colorSpaceConversion: "none" });
+/** Turned upright by default, like the preview, but without colour conversion, which would hide the signal. */
+const decode = (blob: Blob) => createImageBitmap(blob, { colorSpaceConversion: "none" });
 
 export async function errorLevels(file: Blob): Promise<Blob> {
   const image = await decode(file);
