@@ -7,7 +7,7 @@
 const TILE = 1024;
 const QUALITY = 0.9;
 /** Differences are a few steps out of 255; without gain the picture is black. */
-const GAIN = 20;
+const GAIN = 30;
 /** The longer side of the picture shown. */
 const MAX_SHOWN = 1600;
 
@@ -15,9 +15,6 @@ const MAX_SHOWN = 1600;
 export function amplifyDifference(before: Uint8ClampedArray, after: Uint8ClampedArray): void {
   for (let i = 0; i < after.length; i++) after[i] = i % 4 === 3 ? 255 : Math.abs(after[i]! - before[i]!) * GAIN;
 }
-
-/** Quarter turns clockwise for an EXIF orientation; mirrored ones are not turned. */
-export const quarterTurns = (orientation: number): number => ({ 6: 1, 3: 2, 8: 3 })[orientation] ?? 0;
 
 function canvasOf(width: number, height: number) {
   const canvas = document.createElement("canvas");
@@ -31,20 +28,14 @@ function canvasOf(width: number, height: number) {
 const encode = (canvas: HTMLCanvasElement, type: string, quality?: number) =>
   new Promise<Blob>((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("no image"))), type, quality));
 
-/** Pixels as stored: neither turned nor converted, either would hide the signal. */
-const decode = (blob: Blob) => createImageBitmap(blob, { imageOrientation: "none", colorSpaceConversion: "none" });
+/** Turned upright like the preview, but without colour conversion, which would hide the signal. */
+const decode = (blob: Blob) => createImageBitmap(blob, { imageOrientation: "from-image", colorSpaceConversion: "none" });
 
-export async function errorLevels(file: Blob, orientation: number): Promise<Blob> {
+export async function errorLevels(file: Blob): Promise<Blob> {
   const image = await decode(file);
   try {
     const scale = Math.min(1, MAX_SHOWN / Math.max(image.width, image.height));
-    const width = Math.max(1, Math.round(image.width * scale));
-    const height = Math.max(1, Math.round(image.height * scale));
-    const turns = quarterTurns(orientation);
-    const shown = turns % 2 ? canvasOf(height, width) : canvasOf(width, height);
-    shown.context.translate(shown.canvas.width / 2, shown.canvas.height / 2);
-    shown.context.rotate((turns * Math.PI) / 2);
-    shown.context.translate(-width / 2, -height / 2);
+    const shown = canvasOf(Math.max(1, Math.round(image.width * scale)), Math.max(1, Math.round(image.height * scale)));
 
     // Tile by tile at full resolution: scaling first would average the signal away.
     for (let y = 0; y < image.height; y += TILE) {

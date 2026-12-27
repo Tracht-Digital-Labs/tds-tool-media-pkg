@@ -12,8 +12,6 @@ export interface Exif {
   width?: number;
   height?: number;
   hasLocation: boolean;
-  /** 1 to 8, how the stored pixels have to be turned for display. */
-  orientation: number;
 }
 
 const TYPE_SIZE: Record<number, number> = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
@@ -78,7 +76,6 @@ export function readExif(tiff: Bytes): Exif | null {
     captured: text(photo.get(0x9003)),
     width: number(photo.get(0xa002)),
     height: number(photo.get(0xa003)),
-    orientation: number(main.get(0x0112)) ?? 1,
     hasLocation: main.has(0x8825),
   };
 }

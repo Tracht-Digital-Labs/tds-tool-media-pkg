@@ -134,7 +134,7 @@ export const STRINGS: Record<Lang, CheckStrings> = {
     levelsAlt: (name) => `Fehlerstufen von ${name}`,
     levelsReading:
       "Kanten, Schrift und feine Muster leuchten immer. Auffällig ist eine Fläche, die deutlich heller oder dunkler ist als vergleichbare Flächen im selben Bild. Nach mehrfachem Speichern ist oft nichts mehr zu sehen.",
-    note: "Das Bild wird nur in Ihrem Browser gelesen und nicht hochgeladen.",
+    note: "Das Bild wird nur im Browser gelesen und nicht hochgeladen.",
   },
   en: {
     choose: "Choose an image",

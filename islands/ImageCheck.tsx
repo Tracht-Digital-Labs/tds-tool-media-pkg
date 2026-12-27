@@ -3,7 +3,6 @@ import { Alert } from "@tracht-digital-labs/tds-shared/alert";
 import { FileDropZone } from "@tracht-digital-labs/tds-shared/dropzone";
 import { readContainer } from "./image-check/containers";
 import { errorLevels } from "./image-check/errorLevels";
-import { readExif } from "./image-check/exif";
 import { findTraces, verdictOf, type Finding } from "./image-check/findings";
 import { STRINGS, describe, type CheckStrings, type Lang } from "./image-check/strings";
 
@@ -12,7 +11,6 @@ interface Checked {
   url: string;
   findings: Finding[];
   isJpeg: boolean;
-  orientation: number;
 }
 
 /** Everything a phone may offer; what cannot be read gets an explanation instead of silence. */
@@ -56,7 +54,7 @@ function ErrorLevels({ checked, t }: { checked: Checked; t: CheckStrings }) {
   const start = async () => {
     setState({ step: "busy" });
     try {
-      const picture = await errorLevels(checked.file, checked.orientation);
+      const picture = await errorLevels(checked.file);
       if (mounted.current) setState({ step: "done", url: URL.createObjectURL(picture) });
     } catch {
       if (mounted.current) setState({ step: "failed" });
@@ -114,7 +112,6 @@ export default function ImageCheck({ lang = "de" }: Props) {
         url: URL.createObjectURL(file),
         findings: findTraces(raw),
         isJpeg: raw.format === "jpeg",
-        orientation: (raw.exif && readExif(raw.exif)?.orientation) ?? 1,
       });
     } catch {
       setProblem(t.unreadable);
