@@ -8,6 +8,7 @@ nothing is uploaded.
 | id | slug | premium | description |
 |---|---|---|---|
 | `image-compress` | `bild-komprimieren` | no | Several images at once: fit to max width/height, re-encode as JPEG/WebP/PNG/AVIF at a quality or down to a target size in KB, presets, before/after view, ZIP download |
+| `image-check` | `bild-auf-bearbeitung-pruefen` | no | Reads what a JPEG, PNG or WebP says about AI and editing (C2PA, XMP, EXIF, text chunks), plus error level analysis for JPEG as a viewing aid |
 | `pdf-tools` | `pdf-werkzeuge` | **yes** | Merge / split / rotate PDFs (pdf-lib) |
 
 `pdf-tools` ships `premiumDefault: true` + `priceCentsDefault: 500`; the admin
@@ -42,6 +43,10 @@ npm run build
   reaching the canvas, white fill under JPEG, several files, drop, presets,
   the ZIP download, "keep the original when re-encoding would grow it", and
   object-URL release. Canvas and image decoding are stubbed (jsdom has neither).
+
+- **`islands/image-check/*.test.ts`** — the image check's readers and rules in node, on files
+  built byte by byte: what counts as a statement, what must not, and damaged input.
+- **`islands/ImageCheck.test.tsx`** — the wiring: result, unsupported formats, error levels on JPEG only.
 
 `test-setup.ts` shims `Blob.arrayBuffer`, which jsdom lacks — a limitation of
 the test DOM, not of the tool.

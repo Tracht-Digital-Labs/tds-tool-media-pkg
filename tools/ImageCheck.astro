@@ -1,0 +1,14 @@
+---
+// ImageCheck tool shell: hosts the client-side island in the page's language.
+import ImageCheck from "../islands/ImageCheck.tsx";
+
+interface Props {
+  lang?: "de" | "en";
+}
+
+const { lang = "de" } = Astro.props;
+---
+
+<div class="tool tool--image-check">
+  <ImageCheck client:load lang={lang} />
+</div>

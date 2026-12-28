@@ -2,7 +2,8 @@ import { defineToolPack, defineTool } from "@tracht-digital-labs/tds-tools-contr
 
 /**
  * Media utilities: a free client-side image compressor (batch, target size,
- * ZIP download) + a premium PDF toolkit
+ * ZIP download), a free check of what a picture's metadata says about AI and
+ * editing, and a premium PDF toolkit
  * (merge / split / rotate). The PDF tool ships the `premiumDefault` flag; the
  * admin catalog decides the final gating + price.
  */
@@ -39,6 +40,33 @@ export default defineToolPack({
       },
     }),
     defineTool({
+      id: "image-check",
+      slug: "bild-auf-bearbeitung-pruefen",
+      name: "Bild auf Bearbeitung prüfen",
+      category: "media",
+      description:
+        "Prüfen, ob ein Bild bearbeitet oder mit KI erzeugt wurde: liest Content Credentials, XMP und EXIF aus JPEG, PNG und WebP. Kostenlos, ohne Upload.",
+      icon: "image-search",
+      keywords: [
+        "bild auf bearbeitung prüfen",
+        "ki bild erkennen",
+        "ki bilder erkennen",
+        "bild bearbeitet erkennen",
+        "photoshop erkennen",
+        "bild metadaten auslesen",
+        "exif auslesen",
+        "content credentials prüfen",
+        "c2pa",
+        "error level analysis",
+      ],
+      component: "@tracht-digital-labs/tds-tool-media/tools/ImageCheck.astro",
+      seo: {
+        title: "Bild auf Bearbeitung und KI prüfen, kostenlos",
+        description:
+          "Wurde ein Bild bearbeitet oder mit KI erzeugt? Das Werkzeug liest Content Credentials, XMP und EXIF aus JPEG, PNG und WebP. Kostenlos, ohne Upload.",
+      },
+    }),
+    defineTool({
       id: "pdf-tools",
       slug: "pdf-werkzeuge",
       name: "PDF-Werkzeuge",
@@ -58,7 +86,7 @@ export default defineToolPack({
     }),
   ],
   i18n: {
-    de: { "media.image": "Bild komprimieren", "media.pdf": "PDF-Werkzeuge" },
-    en: { "media.image": "Compress Image", "media.pdf": "PDF Tools" },
+    de: { "media.image": "Bild komprimieren", "media.check": "Bild auf Bearbeitung prüfen", "media.pdf": "PDF-Werkzeuge" },
+    en: { "media.image": "Compress Image", "media.check": "Check Image for Edits", "media.pdf": "PDF Tools" },
   },
 });
